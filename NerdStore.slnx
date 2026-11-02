@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Cadastros/" />
+  <Folder Name="/Services/Catalogo/">
+    <Project Path="src/NerdStore.Catalogo.Data/NerdStore.Catalogo.Data.csproj" Id="bc58d4d2-aade-4292-bcf7-4dd3163b7000" />
+    <Project Path="src/NerdStore.Catalogo.Domain/NerdStore.Catalogo.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Services/Catalogo/Tests/">
+    <Project Path="tests/NerdStore.Catalogo.Domain.Tests/NerdStore.Catalogo.Domain.Tests.csproj" Id="450d3f18-dd8f-4152-93ca-f5d2a5ea20e2" />
+  </Folder>
+  <Folder Name="/Services/Core/">
+    <Project Path="src/NerdStore.Core/NerdStore.Core.csproj" />
+  </Folder>
+  <Folder Name="/Services/Fiscal/" />
+  <Folder Name="/Services/Pagamentos/" />
+  <Folder Name="/Services/Vendas/" />
+  <Folder Name="/WebApps/" />
+</Solution>
