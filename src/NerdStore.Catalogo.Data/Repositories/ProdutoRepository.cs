@@ -27,12 +27,12 @@ public class ProdutoRepository : IProdutoRepository
             .FirstOrDefaultAsync(p => p.Id == id);
     }
 
-    public async Task<IEnumerable<Produto>> ObterPorCategoria(Guid categoriaId)
+    public async Task<IEnumerable<Produto>> ObterPorCategoria(int codigo)
     {
         return await _context.Produtos
             .AsNoTracking()
             .Include(p => p.Categoria)
-            .Where(p => p.CategoriaId == categoriaId)
+            .Where(p => p.Categoria!.Codigo == codigo)
             .ToListAsync();
     }
 
@@ -51,7 +51,6 @@ public class ProdutoRepository : IProdutoRepository
     public void Adicionar(Categoria categoria)
     {
         _context.Categorias.Add(categoria);
-    }
     }
 
     public void Atualizar(Produto produto)

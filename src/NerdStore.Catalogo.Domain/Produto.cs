@@ -20,6 +20,8 @@ public class Produto : Entity, IAggregateRoot
 
     public Categoria? Categoria { get; private set; }
 
+    protected Produto() {}
+
     public Produto(
         string nome, 
         string descricao, 
