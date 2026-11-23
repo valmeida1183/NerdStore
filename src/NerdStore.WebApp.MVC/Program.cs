@@ -8,6 +8,7 @@ builder.Services.AddControllersWithViews();
 
 // Calling the extension methods to configure services
 builder.ConfigureDataContext();
+builder.ConfigureIdentity();
 builder.ConfigureCookiePolicy();
 builder.ConfigureAutoMapper();
 builder.ConfigureMediatR();
@@ -31,13 +32,17 @@ app.UseStaticFiles();
 app.UseCookiePolicy();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Razor Pages do ASP.NET Core Identity (Login, Register, Manage, Logout)
+app.MapRazorPages();
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Vitrine}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

@@ -14,7 +14,11 @@
   </Folder>
   <Folder Name="/Services/Fiscal/" />
   <Folder Name="/Services/Pagamentos/" />
-  <Folder Name="/Services/Vendas/" />
+  <Folder Name="/Services/Vendas/">
+    <Project Path="src/NerdStore.Vendas.Application/NerdStore.Vendas.Application.csproj" Id="aae89a6a-1c3b-48d7-b9a8-904201741909" />
+    <Project Path="src/NerdStore.Vendas.Data/NerdStore.Vendas.Data.csproj" Id="eb51a0ae-b743-4d4c-99a3-689dfb70ed17" />
+    <Project Path="src/NerdStore.Vendas.Domain/NerdStore.Vendas.Domain.csproj" Id="5f0193f3-42b1-45ae-b334-366e21dc66fc" />
+  </Folder>
   <Folder Name="/WebApps/">
     <Project Path="src/NerdStore.WebApp.MVC/NerdStore.WebApp.MVC.csproj" Id="8f8a75c2-40d6-472f-b44d-8413dd29e17d" />
   </Folder>
