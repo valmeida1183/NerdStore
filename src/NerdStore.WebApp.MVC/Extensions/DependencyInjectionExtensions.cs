@@ -4,9 +4,11 @@ using NerdStore.Catalogo.Data.Repositories;
 using NerdStore.Catalogo.Domain.DomainEvents;
 using NerdStore.Catalogo.Domain.DomainServices;
 using NerdStore.Catalogo.Domain.Repositories;
-using NerdStore.Core.MediatR;
-using NerdStore.Core.MediatR.Interfaces;
+using NerdStore.Core.Communication.Mediator;
+using NerdStore.Core.Messages.CommonMessages.Notifications;
 using NerdStore.Vendas.Application.Commands;
+using NerdStore.Vendas.Data.Repository;
+using NerdStore.Vendas.Domain.Repositories;
 
 namespace NerdStore.WebApp.MVC.Extensions;
 
@@ -15,7 +17,10 @@ public static class DependencyInjectionExtensions
     public static WebApplicationBuilder ConfigureDependencyInjection(this WebApplicationBuilder builder)
     {
         // Mediator
-        builder.Services.AddScoped<IMediatRHandler, MediatRHandler>();
+        builder.Services.AddScoped<IMediatorHandler, MediatorHandler>();
+
+        // Notifications
+        builder.Services.AddScoped<INotificationHandler<DomainNotification>, DomainNotificationHandler>();
 
         // Catalogo
         builder.Services.AddScoped<IProdutoAppService, ProdutoAppService>();
@@ -26,6 +31,7 @@ public static class DependencyInjectionExtensions
 
         // Vendas
         builder.Services.AddScoped<IRequestHandler<AdicionarItemPedidoCommand, bool>, PedidoCommandHandler>();
+        builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 
         return builder;
     }

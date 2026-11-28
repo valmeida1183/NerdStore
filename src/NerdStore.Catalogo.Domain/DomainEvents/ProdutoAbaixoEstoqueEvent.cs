@@ -1,4 +1,4 @@
-﻿using NerdStore.Core.Events;
+﻿using NerdStore.Core.Messages.CommonMessages.DomainEvents;
 
 namespace NerdStore.Catalogo.Domain.DomainEvents;
 

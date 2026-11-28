@@ -1,12 +1,22 @@
-﻿namespace NerdStore.Core.DomainObjects;
+﻿using NerdStore.Core.Events;
+
+namespace NerdStore.Core.DomainObjects;
 
 public abstract class Entity
 {
     public Guid Id { get; set; }
 
+    private List<Event> _notificacoes;
+    public IReadOnlyCollection<Event> Notificacoes => _notificacoes?.AsReadOnly();
+
     protected Entity()
     {
         Id= Guid.CreateVersion7();
+    }
+
+    public void LimparEventos()
+    {
+        _notificacoes?.Clear();
     }
 
     public override bool Equals(object? obj)

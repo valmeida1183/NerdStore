@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NerdStore.Catalogo.Domain;
 using NerdStore.Core.Data;
+using NerdStore.Core.Events;
 
 namespace NerdStore.Catalogo.Data;
 
@@ -16,6 +17,8 @@ public class CatalogoContext : DbContext, IUnitOfWork
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Ignore<Event>();
+
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogoContext).Assembly);
         base.OnModelCreating(modelBuilder);
     }

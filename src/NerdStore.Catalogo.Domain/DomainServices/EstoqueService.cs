@@ -1,15 +1,15 @@
 ﻿using NerdStore.Catalogo.Domain.DomainEvents;
 using NerdStore.Catalogo.Domain.Repositories;
-using NerdStore.Core.MediatR.Interfaces;
+using NerdStore.Core.Communication.Mediator;
 
 namespace NerdStore.Catalogo.Domain.DomainServices;
 
 public class EstoqueService : IEstoqueService
 {
     private readonly IProdutoRepository _produtoRepository;
-    private readonly IMediatRHandler _mediatorHandler;
+    private readonly IMediatorHandler _mediatorHandler;
 
-    public EstoqueService(IProdutoRepository produtoRepository, IMediatRHandler mediatorHandler)
+    public EstoqueService(IProdutoRepository produtoRepository, IMediatorHandler mediatorHandler)
     {
         _produtoRepository = produtoRepository;
         _mediatorHandler = mediatorHandler;
