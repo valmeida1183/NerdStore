@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using NerdStore.Core.Communication.Mediator;
 using NerdStore.Core.Messages.CommonMessages.Notifications;
+using NerdStore.Vendas.Application.Events;
 using NerdStore.Vendas.Domain;
 using NerdStore.Vendas.Domain.Repositories;
 
@@ -24,12 +25,15 @@ public class PedidoCommandHandler : IRequestHandler<AdicionarItemPedidoCommand, 
         var pedido = await _pedidoRepository.ObterPedidoRascunhoPorClienteId(message.ClienteId);
         var pedidoItem = new PedidoItem(message.ProdutoId, message.Nome, message.Quantidade, message.ValorUnitario);
 
-        if(pedido is null)
+        if (pedido is null)
         {
             pedido = Pedido.PedidoFactory.NovoPedidoRascunho(message.ClienteId);
             pedido.AdicionarItem(pedidoItem);
 
             _pedidoRepository.Adicionar(pedido);
+
+            var pedidoRascunhoIniciadoEvent = new PedidoRascunhoIniciadoEvent(message.ClienteId, message.ProdutoId);
+            pedido.AdicionarEvento(pedidoRascunhoIniciadoEvent);
         }
         else
         {
@@ -44,8 +48,12 @@ public class PedidoCommandHandler : IRequestHandler<AdicionarItemPedidoCommand, 
             {
                 _pedidoRepository.AdicionarItem(pedidoItem);
             }
+
+            pedido.AdicionarEvento(new PedidoAtualizadoEvent(pedido.ClienteId, pedido.Id, pedido.ValorTotal));
         }
 
+
+        pedido.AdicionarEvento(new PedidoItemAdicionadoEvent(pedido.ClienteId, pedido.Id, message.ProdutoId, message.Nome, message.ValorUnitario, message.Quantidade));
         return await _pedidoRepository.UnitOfWork.Commit();
     }
 
